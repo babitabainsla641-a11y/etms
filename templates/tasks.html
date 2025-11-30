@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>ETMS - Tasks</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>All Tasks</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Title</th><th>Description</th><th>Assigned To</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if tasks %}
+                    {% for t in tasks %}
+                    <tr>
+                        <td>{{ t[0] }}</td>
+                        <td>{{ t[1] }}</td>
+                        <td>{{ t[2] or '' }}</td>
+                        <td>{{ t[3] or '' }}</td>
+                        <td>{{ t[4] }}</td>
+                        <td>
+                            {% if t[4] == 'pending' %}
+                                <a class="small-btn" href="/update/{{ t[0] }}">Mark Completed</a>
+                            {% else %}
+                                <a class="small-btn" href="/update/{{ t[0] }}">Mark Pending</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="6">No tasks yet.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <p><a href="/">Home</a> | <a href="/assign">Assign Task</a></p>
+    </div>
+</body>
+</html>
